@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "configure (debug)",
+      "type": "shell",
+      "command": "cmake --preset debug",
+      "problemMatcher": []
+    },
+    {
+      "label": "build (debug)",
+      "type": "shell",
+      "command": "cmake --build --preset debug",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "test (debug)",
+      "type": "shell",
+      "command": "ctest --preset debug",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "run game",
+      "type": "shell",
+      "command": "./build/debug/bin/game",
+      "dependsOn": "build (debug)",
+      "problemMatcher": []
+    },
+    {
+      "label": "check like grading does",
+      "type": "shell",
+      "command": "cmake --preset strict && cmake --build --preset strict && ctest --preset strict",
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}
